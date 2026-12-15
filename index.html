@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111318" />
+    <title>Game Death Counter</title>
+    <link rel="stylesheet" href="./CSS/style.css" />
+  </head>
+  <body>
+    <main>
+      <header class="head">
+        <div>
+          <div class="eyebrow">YOUR GAME · YOUR RECORD</div>
+          <h1 class="title">GAME DEATH COUNTER</h1>
+          <p class="muted">
+            Um contador para qualquer jogo. Cada tentativa faz parte da
+            história.
+          </p>
+        </div>
+        <span class="status">● SALVAMENTO AUTOMÁTICO</span>
+      </header>
+
+      <section class="panel">
+        <div class="fields">
+          <div>
+            <label for="game">JOGO</label
+            ><input
+              id="game"
+              maxlength="70"
+              placeholder="Ex.: Minecraft, Valorant, GTA V..."
+            />
+          </div>
+          <div>
+            <label for="challenge">FASE / PARTIDA / DESAFIO (OPCIONAL)</label
+            ><input
+              id="challenge"
+              maxlength="80"
+              placeholder="Ex.: mapa, chefe, ranqueada..."
+            />
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span>MORTES</span><strong class="red" id="deaths">0</strong>
+          </div>
+          <div class="stat">
+            <span>TENTATIVAS</span><strong class="blue" id="attempts">0</strong>
+          </div>
+          <div class="stat">
+            <span>VITÓRIAS</span><strong class="green" id="wins">0</strong>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="death" id="death">☠ REGISTRAR MORTE</button>
+          <button id="attempt">↻ REGISTRAR TENTATIVA</button>
+          <button class="victory" id="win">✓ REGISTRAR VITÓRIA</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title">Estatísticas</h2>
+        <div class="row">
+          <span class="muted">Mortes por tentativa</span
+          ><strong id="rate">0%</strong>
+        </div>
+        <div class="bar"><div id="bar"></div></div>
+        <div class="row" style="margin-top: 15px">
+          <span class="muted">Tentativas por vitória</span
+          ><strong id="avg">—</strong>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="row">
+          <h2 class="section-title">Histórico de eventos</h2>
+          <span class="muted" id="count">0 eventos</span>
+        </div>
+        <div class="events" id="events">
+          <div class="empty">Nenhum registro ainda. Comece sua sessão!</div>
+        </div>
+        <div class="tools">
+          <button id="undo">↶ DESFAZER ÚLTIMO</button
+          ><button id="export">⇩ EXPORTAR BACKUP</button
+          ><button id="import">⇧ IMPORTAR BACKUP</button
+          ><button id="reset">LIMPAR SESSÃO</button
+          ><input id="file" type="file" accept="application/json" hidden />
+        </div>
+      </section>
+      <section class="panel">
+        <label for="notes">ANOTAÇÕES DA SESSÃO</label
+        ><textarea
+          id="notes"
+          rows="3"
+          maxlength="1500"
+          placeholder="Estratégias, observações, objetivos..."
+        ></textarea>
+      </section>
+      <footer>
+        GAME DEATH COUNTER · Para qualquer jogo, qualquer desafio e qualquer
+        jogador.
+      </footer>
+    </main>
+    
+  </body>
+  <script src="./JS/script.js"></script>
+</html>
